@@ -1,4 +1,4 @@
-# Scout — Gnome Tavern field notes (27 Nov 2026)
+# Scout, Gnome Tavern field notes (27 Nov 2026)
 
 Field at last check: **41 builds, 193 hackers.** Small field; 16 projects win
 upfront prizes, so a polished, working, well-documented entry has strong odds.
@@ -7,15 +7,15 @@ upfront prizes, so a polished, working, well-documented entry has strong odds.
 
 The visible bar is high and skewed heavily toward **DeFi / tools / infra**:
 
-- **hearthbounty** — bounty escrow with wUGNOT deposits, approvals, reputation,
+- **hearthbounty**, bounty escrow with wUGNOT deposits, approvals, reputation,
   arbiter flow, and a thorough regression test suite (incl. a refund-theft
   regression test). The most "complete product" pattern in the field.
-- **reaper (v0/v1)** — a noticeboard whose expired notes are a standing bounty;
+- **reaper (v0/v1)**, a noticeboard whose expired notes are a standing bounty;
   storage-economics reasoning, free-read ABI (`Reapable`, `Bounty`) so bots can
   decide from reads alone. Extremely well documented.
-- **sinopia3** — an NFT art platform: core/market/reader realms, batch JSON read
+- **sinopia3**, an NFT art platform: core/market/reader realms, batch JSON read
   API for the frontend, SVG art. A multi-realm system.
-- **statements** — classified financial statements over an on-chain chart of
+- **statements**, classified financial statements over an on-chain chart of
   accounts; first-party realm-to-realm imports.
 
 Pattern across the top: **serious engineering, heavy docs, read-first APIs**,
@@ -38,7 +38,7 @@ nothing is built to be *fun to open*.
 
 ## Risks from the field
 
-- The judges are the Gno.land team — they will read the realm code. Sloppy
+- The judges are the Gno.land team, they will read the realm code. Sloppy
   Gno, fake state, or a frontend with no on-chain backing will be spotted.
 - `hearthbounty`-style entries prove the bar for *tests* is real. Our suite
   covers the full loop plus guards (see `realm/tavernquest/*_test.gno`).
@@ -49,7 +49,7 @@ nothing is built to be *fun to open*.
 ## Differentiation checklist (what we must not lose)
 
 - [x] Real stateful realm, live on Onyx testnet, not a mockup (deployed 27 Nov 2026, tx `kGBan2NQP5hH+Dl4F07vjHDMiX/X7dgEfr0gDS9nlfY=` at height 1452536; gnoweb 200; live smoke test passed: mint + quest 1 completed on testnet)
-- [ ] Playable end-to-end loop in the demo video (script ready; video not recorded yet — film against the live deployment)
+- [ ] Playable end-to-end loop in the demo video (script ready; video not recorded yet, film against the live deployment)
 - [x] Frontend that reads live on-chain state (qeval/qrender) (verified live: `StatsJSON`/`QuestsJSON`/`AdventurerJSON` return live realm state)
 - [x] README + demo script at the standard the top entries set
 - [ ] Demo video published (script ready in `docs/DEMO.md`)
