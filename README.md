@@ -2,7 +2,7 @@
 
 **A gnome tavern adventure, on-chain.** Mint an adventurer, take quests from the
 tavern board, earn gold and XP, brew potions from quest ingredients, rest by the
-fire, and tip fellow adventurers — all as a real realm on [Gno.land](https://gno.land).
+fire, and tip fellow adventurers, all as a real realm on [Gno.land](https://gno.land).
 
 Built for the **Gnome Tavern Hackathon** on DoraHacks
 ([hackathon page](https://dorahacks.io/hackathon/gnome-tavern),
@@ -11,29 +11,29 @@ Submission deadline: **Dec 18, 2026, 01:00 UTC (06:30 IST)**.
 
 ## What it is
 
-No required theme in this hackathon — so we built the thing the tavern itself
+No required theme in this hackathon, so we built the thing the tavern itself
 would want: a *playable game*, not a DeFi clone. Most entries are tools and
 token contracts. Tavern Quest is the entry a judge can actually *play* in two
 minutes, from the gnoweb Actions tab or the web frontend, and every move is a
 real on-chain transaction against a stateful Gno realm.
 
-- **Mint an adventurer** — pick a name and a class. Brewmaster starts with a
+- **Mint an adventurer**, pick a name and a class. Brewmaster starts with a
   Healing Draught, Ranger with +20 gold, Bard with Ember Mead, Rogue with
   Stoneskin Stout. One adventurer per address.
-- **Quest board** — 6 quests with flavour, level requirements, gold/XP rewards,
+- **Quest board**, 6 quests with flavour, level requirements, gold/XP rewards,
   HP costs and an ingredient find each, from *Rat Cellar Cleanup* to
   *The Dragon's Tab*.
-- **Level up** — XP thresholds raise your level and max HP, and levelling up
+- **Level up**, XP thresholds raise your level and max HP, and levelling up
   heals you to full.
-- **Brew potions** — combine two ingredients (10 gold a brew):
-  - Ember Pepper + Honey → **Ember Mead** — your next quest pays double gold
-  - Moonpetal + Frogspawn → **Healing Draught** — restores 50 HP
-  - Dragon Scale + Bat Wing → **Stoneskin Stout** — your next quest costs half HP
-- **Rest** — 30 HP for 5 gold. **Tip** — send gold to another adventurer;
+- **Brew potions**, combine two ingredients (10 gold a brew):
+  - Ember Pepper + Honey → **Ember Mead**, your next quest pays double gold
+  - Moonpetal + Frogspawn → **Healing Draught**, restores 50 HP
+  - Dragon Scale + Bat Wing → **Stoneskin Stout**, your next quest costs half HP
+- **Rest**, 30 HP for 5 gold. **Tip**, send gold to another adventurer;
   generosity is recorded on your sheet.
-- **Leaderboard & tavern tales** — top 10 by XP, and a running log of deeds.
+- **Leaderboard & tavern tales**, top 10 by XP, and a running log of deeds.
 
-## Live deployment (Onyx testnet) — LIVE since 27 Nov 2026
+## Live deployment (Onyx testnet), LIVE since 27 Nov 2026
 
 - Realm: `gno.land/r/g1w63l5xtjlr7tlg23xue3jry0l3w5g35ssny5s8/tavernquest`
 - gnoweb (verified HTTP 200, renders the quest board + leaderboard): https://onyx.testnets.gno.land/r/g1w63l5xtjlr7tlg23xue3jry0l3w5g35ssny5s8/tavernquest
@@ -51,7 +51,7 @@ real on-chain transaction against a stateful Gno realm.
   The deploy script now uses `-gas-fee 100000ugnot -gas-wanted 70000000`.
   The original deployer key's passphrase was lost, so the key was
   re-recovered from its saved mnemonic under the name `tavernquest2`
-  with a fresh testnet-only passphrase — same address, same funds.
+  with a fresh testnet-only passphrase, same address, same funds.
 - Live smoke test on testnet, 27 Nov 2026 (all OK): minted Mira the
   Ranger (tx `Zj27j/50q5uDmiRKu1v9xSxWz9pScMAWcDJuc862O2E=`, height
   1452554), accepted quest 1 (tx
@@ -61,7 +61,7 @@ real on-chain transaction against a stateful Gno realm.
   State read back via `vm/qeval`: Mira level 1, 30 XP, 95 gold, 90/100 HP,
   1 Ember Pepper; `StatsJSON` = 1 adventurer, 1 quest done.
 
-> The realm path is the deployer's address namespace — no "Gno" prefix, no
+> The realm path is the deployer's address namespace, no "Gno" prefix, no
 > implication of an official connection, per the hackathon rules.
 
 ## Repository layout
@@ -159,13 +159,13 @@ gnodev .
   one-function change in `tm2/pkg/bft/rpc/lib/client/http/client.go`
   (`defaultHTTPClient` uses `http.ProxyFromEnvironment` for http/https
   remotes; tcp/unix keep the custom dialer). It lives at
-  `~/.gno/bin-src/gnokey` — use it for all testnet `query`/`maketx` calls
+  `~/.gno/bin-src/gnokey`, use it for all testnet `query`/`maketx` calls
   from this machine. The patch is documented in the source file itself.
 - Testnet funds come from the Onyx faucet at
   https://faucet.gno.land (chain `onyx-1`, pick Onyx in the hub).
   NOTE: https://faucet.onyx.testnets.gno.land returned HTTP 405 on
-  27 Nov 2026 — use faucet.gno.land instead.
-  It needs a browser sign-in (GitHub) plus hCaptcha — a human step, not
+  27 Nov 2026, use faucet.gno.land instead.
+  It needs a browser sign-in (GitHub) plus hCaptcha, a human step, not
   scriptable from here.
 
 Deploy to testnet (fresh testnet-only key, faucet funds only):
@@ -184,8 +184,8 @@ Deploy to testnet (fresh testnet-only key, faucet funds only):
   Mead (next quest paid double: +50 gold), and read live state back with
   `gnokey query vm/qeval` (`StatsJSON`, `AdventurerJSON`,
   `LeaderboardJSON`). Note: realm calls need `-gas-wanted 6000000`
-  (first-touch gas is ~3.8M) — the commands above already use that.
-- Testnet deployment: **LIVE** — deployed 27 Nov 2026, tx
+  (first-touch gas is ~3.8M), the commands above already use that.
+- Testnet deployment: **LIVE**, deployed 27 Nov 2026, tx
   `kGBan2NQP5hH+Dl4F07vjHDMiX/X7dgEfr0gDS9nlfY=` at height 1452536;
   gnoweb returns 200 and `vm/qeval` reads live state (see "Live
   deployment" above). Live smoke test passed the same day: mint +
@@ -195,8 +195,8 @@ Deploy to testnet (fresh testnet-only key, faucet funds only):
 
 | Judging weight | How Tavern Quest scores |
 |---|---|
-| Technical quality (40%) | Real stateful realm: adventurers, quest state machine, brewing combos, tipping ledger, leaderboard, events, `Render()` — all tested |
-| User appeal (20%) | A game you can play in 2 minutes, with a polished frontend and gnoweb UI — not a contract you stare at |
+| Technical quality (40%) | Real stateful realm: adventurers, quest state machine, brewing combos, tipping ledger, leaderboard, events, `Render()`, all tested |
+| User appeal (20%) | A game you can play in 2 minutes, with a polished frontend and gnoweb UI, not a contract you stare at |
 | Creativity (20%) | Original tavern lore, four classes with different starts, potion alchemy, tavern tales log |
 | Docs & demo (20%) | This README, a scripted demo video, and a live testnet deployment anyone can open |
 
@@ -206,10 +206,10 @@ Deploy to testnet (fresh testnet-only key, faucet funds only):
   (see above) and smoke-tested there.
 - Public repo, README, demo video (see `docs/DEMO.md`).
 - Original work, written from scratch for this hackathon; only the Go/Gno
-  standard library is used — no copied entry code.
+  standard library is used, no copied entry code.
 - Name does not use the "Gno" prefix and implies no official connection.
 - No real funds involved: testnet only, faucet-funded test key.
 
 ## License
 
-MIT — see `LICENSE`.
+MIT, see `LICENSE`.

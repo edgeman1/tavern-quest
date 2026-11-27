@@ -1,4 +1,4 @@
-# Secrets — never commit keys, mnemonics or passwords.
+# Secrets, never commit keys, mnemonics or passwords.
 *.key
 *.mnemonic
 .env
