@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tavern Quest, a gnome tavern adventure on Gno.land</title>
+<meta name="description" content="Mint an adventurer, take quests, brew potions and climb the leaderboard, all on-chain in a Gno realm on the Gno.land testnet. Built for the Gnome Tavern Hackathon.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">🍺 Gnome Tavern Hackathon · Gno.land · Onyx testnet</p>
+    <h1>Tavern Quest</h1>
+    <p class="tagline">Mint an adventurer. Take a quest. Brew a potion.
+      Every deed is a real transaction on a Gno realm.</p>
+    <p class="cta-row">
+      <a class="btn primary" id="play-link" href="#" target="_blank" rel="noopener">Play on gnoweb, no install</a>
+      <a class="btn" href="#how">How to play</a>
+      <a class="btn" href="https://dorahacks.io/hackathon/gnome-tavern" target="_blank" rel="noopener">Hackathon page</a>
+    </p>
+    <p class="live"><span id="live-dot" class="dot idle" aria-hidden="true"></span>
+      <span id="live-text">Connecting to the Onyx testnet…</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Tavern scoreboard">
+    <div class="stat"><span class="num" id="stat-adventurers">–</span><span class="lbl">Adventurers</span></div>
+    <div class="stat"><span class="num" id="stat-quests">–</span><span class="lbl">Quests completed</span></div>
+    <div class="stat"><span class="num" id="stat-tipped">–</span><span class="lbl">Gold tipped</span></div>
+    <div class="stat"><span class="num" id="stat-brewed">–</span><span class="lbl">Potions brewed</span></div>
+  </section>
+
+  <section>
+    <h2>📜 Quest board</h2>
+    <p class="muted">Live from the realm, same board the chain sees.</p>
+    <div class="table-wrap"><table id="quests">
+      <thead><tr><th>#</th><th>Quest</th><th>Level</th><th>Gold</th><th>XP</th><th>HP</th><th>Find</th></tr></thead>
+      <tbody><tr><td colspan="7" class="muted">Loading the board…</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <h2>🏆 Leaderboard</h2>
+    <ol id="leaderboard" class="board"><li class="muted">Loading the legends…</li></ol>
+  </section>
+
+  <section>
+    <h2>⚗️ Brewing, recipes</h2>
+    <div class="cards">
+      <div class="card"><h3>🥃 Ember Mead</h3><p>Ember Pepper + Honey</p><p>Your next quest pays <b>double gold</b>.</p></div>
+      <div class="card"><h3>🧪 Healing Draught</h3><p>Moonpetal + Frogspawn</p><p>Restores <b>50 HP</b>.</p></div>
+      <div class="card"><h3>🪨 Stoneskin Stout</h3><p>Dragon Scale + Bat Wing</p><p>Your next quest costs <b>half HP</b>.</p></div>
+    </div>
+    <p class="muted">Brewing costs 10 gold. Ingredients are found by finishing quests.</p>
+  </section>
+
+  <section>
+    <h2>📖 Tavern tales</h2>
+    <ul id="tales" class="tales"><li class="muted">Loading the tales…</li></ul>
+  </section>
+
+  <section id="how">
+    <h2>How to play</h2>
+    <ol class="steps">
+      <li><b>Get a wallet.</b> Install <a href="https://adena.app" target="_blank" rel="noopener">Adena</a>, switch it to the Onyx testnet, and fund it at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</li>
+      <li><b>Open the realm on gnoweb</b> and use the <b>Actions</b> tab, or use <code>gnokey</code> (commands in the README).</li>
+      <li><b>Mint an adventurer:</b> <code>MintAdventurer("Mira", "Ranger")</code>. Classes: Brewmaster, Ranger, Bard, Rogue, each starts with a different bonus.</li>
+      <li><b>Take a quest:</b> <code>AcceptQuest(1)</code>, then <code>CompleteQuest()</code> to collect gold, XP and an ingredient.</li>
+      <li><b>Brew, rest, tip:</b> <code>BrewPotion("Ember Pepper", "Honey")</code>, <code>DrinkPotion("Ember Mead")</code>, <code>Rest()</code>, <code>TipAdventurer("g1…", 10)</code>.</li>
+      <li><b>Climb the board.</b> Level up (every 100 XP) to unlock harder quests, up to <i>The Dragon's Tab</i> at level 4.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>🔍 Verify it yourself</h2>
+    <ul class="links">
+      <li>Realm on gnoweb: <a id="gnoweb-link" href="#" target="_blank" rel="noopener">open the realm</a></li>
+      <li>Realm path: <code id="realm-path">gno.land/r/…/tavernquest</code></li>
+      <li>Source &amp; README: <a href="https://github.com/edgeman1/tavern-quest" target="_blank" rel="noopener">github.com/edgeman1/tavern-quest</a> (repo to be created, see README)</li>
+      <li>Chain: Onyx testnet (<code>onyx-1</code>) · RPC <code>https://rpc.onyx.testnets.gno.land:443</code></li>
+    </ul>
+    <p class="muted">The numbers on this page are fetched live from the testnet with
+      <code>vm/qeval</code>. If the testnet is unreachable, the page says so,
+      it never pretends sample data is live.</p>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>Tavern Quest, built from scratch for the Gnome Tavern Hackathon. Testnet only; no real funds. MIT licensed.</p>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
