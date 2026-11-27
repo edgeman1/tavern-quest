@@ -1,0 +1,16 @@
+# Secrets — never commit keys, mnemonics or passwords.
+*.key
+*.mnemonic
+.env
+gnokey/
+.config/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local test artifacts
+/test-results/
+*.log
