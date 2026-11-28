@@ -7,7 +7,7 @@ fire, and tip fellow adventurers, all as a real realm on [Gno.land](https://gno.
 Built for the **Gnome Tavern Hackathon** on DoraHacks
 ([hackathon page](https://dorahacks.io/hackathon/gnome-tavern),
 [detail & rules](https://dorahacks.io/hackathon/gnome-tavern/detail)).
-Submission deadline: **Dec 18, 2026, 01:00 UTC (06:30 IST)**.
+
 
 ## What it is
 
@@ -191,14 +191,6 @@ Deploy to testnet (fresh testnet-only key, faucet funds only):
   deployment" above). Live smoke test passed the same day: mint +
   accept + complete quest 1 on testnet, state verified afterwards.
 
-## Why this wins
-
-| Judging weight | How Tavern Quest scores |
-|---|---|
-| Technical quality (40%) | Real stateful realm: adventurers, quest state machine, brewing combos, tipping ledger, leaderboard, events, `Render()`, all tested |
-| User appeal (20%) | A game you can play in 2 minutes, with a polished frontend and gnoweb UI, not a contract you stare at |
-| Creativity (20%) | Original tavern lore, four classes with different starts, potion alchemy, tavern tales log |
-| Docs & demo (20%) | This README, a scripted demo video, and a live testnet deployment anyone can open |
 
 ## Rules compliance
 
