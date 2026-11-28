@@ -1,57 +1,314 @@
 :root{
-  --bg:#171208; --panel:#241a0e; --panel2:#2e2113; --ink:#f3e7cf;
-  --muted:#c9b48f; --gold:#e8b64c; --gold2:#f6d47c; --green:#8fce6e;
-  --red:#e06c5a; --line:#4a3a22; --accent:#e8b64c;
+  --bg:#faf6ee; --panel:#fffdf8; --panel2:#f3ead7; --ink:#2e2113;
+  --muted:#6b5d45; --gold:#b8860b; --gold-soft:#e8c96a; --gold-bg:#fdf3d0;
+  --green:#2e7d32; --green-bg:#e6f2e6; --red:#b3261e; --red-bg:#fbe9e7;
+  --line:#e5dcc4; --shadow:0 2px 10px rgba(46,33,19,.07);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Georgia,'Times New Roman',serif;line-height:1.55}
-a{color:var(--gold2)}
-code{background:#00000055;padding:0.1em 0.35em;border-radius:4px;
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.9em}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-.hero{background:radial-gradient(ellipse at 50% 0%,#4a2f10 0%,#241a0e 60%,#171208 100%);
-  padding:56px 0 40px;border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;font-size:0.85rem;margin:0 0 8px}
-h1{font-size:3rem;margin:0 0 8px;line-height:1.05}
-.tagline{font-size:1.2rem;color:var(--muted);max-width:640px}
-.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 12px}
-.btn{display:inline-block;padding:10px 18px;border:1px solid var(--gold);
-  border-radius:8px;color:var(--ink);text-decoration:none;background:#ffffff10}
-.btn.primary{background:var(--gold);color:#241a0e;font-weight:bold}
-.btn:hover{filter:brightness(1.15)}
-.live{color:var(--muted);font-size:0.95rem}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#888;margin-right:6px}
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.6;font-size:17px}
+a{color:#8a6508}
+code{background:#efe7d2;padding:0.1em 0.35em;border-radius:4px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.88em}
+.wrap{max-width:1024px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;line-height:1.2;color:var(--ink)}
+h1{font-size:2.6rem;margin:0 0 12px}
+h2{font-size:1.7rem;margin:0 0 8px}
+h3{font-size:1.2rem;margin:0 0 6px}
+h4{font-size:1.15rem;margin:0 0 6px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:0.9rem}
+.subhead{margin-top:28px}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:10;background:rgba(250,246,238,.96);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topbar-inner{display:flex;align-items:center;gap:16px;padding:10px 20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-logo{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-family:Georgia,serif;font-weight:bold;font-size:1.15rem}
+.brand-sub{font-size:0.8rem;color:var(--muted)}
+.topnav{display:flex;gap:18px;margin-left:auto}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:0.95rem}
+.topnav a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:12px 20px;border:1px solid var(--gold);
+  border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel);
+  font-weight:700;font-size:1rem}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+.btn-small{padding:8px 16px;font-size:0.95rem;flex:none}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,#fdf3d0 0%,var(--bg) 100%);
+  padding:48px 0 36px;border-bottom:1px solid var(--line)}
+.hero-inner{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center}
+.eyebrow{color:var(--gold);letter-spacing:0.08em;text-transform:uppercase;
+  font-size:0.82rem;font-weight:700;margin:0 0 10px}
+.tagline{font-size:1.15rem;color:var(--muted);max-width:620px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 16px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  color:var(--muted);font-size:0.92rem;box-shadow:var(--shadow)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#999;flex:none}
 .dot.live{background:var(--green)}
 .dot.off{background:var(--red)}
-main{padding:28px 0 40px}
-section{margin-bottom:36px}
-h2{font-size:1.5rem;margin:0 0 8px}
-.muted{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;
-  padding:16px;text-align:center}
-.num{display:block;font-size:2rem;font-weight:bold;color:var(--gold)}
-.lbl{color:var(--muted);font-size:0.9rem}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;background:var(--panel)}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
-th{color:var(--gold);font-size:0.9rem;text-transform:uppercase;letter-spacing:0.05em}
-.board{list-style:none;padding:0}
-.board li{background:var(--panel);border:1px solid var(--line);border-radius:8px;
-  padding:12px 16px;margin-bottom:8px}
-.board li:first-child{border-color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h3{margin:0 0 6px;font-size:1.1rem}
-.tales{list-style:none;padding:0}
-.tales li{background:var(--panel2);border-left:3px solid var(--gold);
-  padding:10px 14px;margin-bottom:8px;border-radius:0 8px 8px 0}
-.steps li{margin-bottom:10px}
-.links li{margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:0.9rem}
-@media (max-width:640px){
-  h1{font-size:2.2rem}
+.hero-art{text-align:center}
+.hero-logo{width:100%;max-width:300px;height:auto;border-radius:20px;
+  box-shadow:0 8px 28px rgba(46,33,19,.16)}
+.hero-caption{font-size:0.88rem;color:var(--muted);margin-top:12px}
+
+/* Lore */
+.lore{padding:32px 0 8px}
+.lore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lore-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:20px;box-shadow:var(--shadow)}
+.lore-item h2{font-size:1.25rem}
+.lore-item p{margin:0;color:var(--muted)}
+
+/* Sections */
+main section{margin-bottom:40px}
+.stats-section{margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:20px;text-align:center;box-shadow:var(--shadow)}
+.num{display:block;font-family:Georgia,serif;font-size:2.1rem;font-weight:bold;color:var(--gold)}
+.lbl{color:var(--muted);font-size:0.92rem}
+
+/* Quest board */
+.table-wrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{color:var(--gold);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em}
+td b{font-family:Georgia,serif}
+.quest-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.quest-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:18px;box-shadow:var(--shadow)}
+.quest-card-featured{border:2px solid var(--gold);background:var(--gold-bg)}
+.quest-meta{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.quest-num{font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+.level-badge{background:var(--gold-bg);color:#7a5c00;border:1px solid var(--gold-soft);
+  border-radius:999px;padding:2px 10px;font-size:0.82rem;font-weight:700}
+.quest-hook{font-size:1.02rem}
+.quest-place{color:var(--muted);font-size:0.93rem}
+.quest-reward{margin:0;font-size:0.95rem}
+.quest-reward b{color:#7a5c00}
+
+/* Cards, leaderboard, tales, steps */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cards.regulars,.cards.classes{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:18px;box-shadow:var(--shadow)}
+.card p{margin:0 0 8px}
+.card p:last-child{margin:0}
+.regular-role,.potion-tag{display:inline-block;font-size:0.8rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.05em;color:#7a5c00;
+  background:var(--gold-bg);border-radius:999px;padding:3px 10px;margin:0 0 8px}
+.board{list-style:none;padding:0;margin:0}
+.board li{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.board li:first-child{border:2px solid var(--gold)}
+.tales{list-style:none;padding:0;margin:0}
+.tales li{background:var(--panel2);border-left:4px solid var(--gold);
+  padding:12px 16px;margin-bottom:10px;border-radius:0 12px 12px 0}
+.steps{counter-reset:step;padding:0;list-style:none}
+.steps li{counter-increment:step;position:relative;background:var(--panel);
+  border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 56px;
+  margin-bottom:12px;box-shadow:var(--shadow)}
+.steps li::before{content:counter(step);position:absolute;left:16px;top:14px;
+  width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;
+  font-weight:700;text-align:center;line-height:28px;font-size:0.95rem}
+.links{padding-left:20px}
+.links li{margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:0.92rem}
+
+@media (max-width:760px){
+  body{font-size:16px}
+  h1{font-size:2rem}
+  h2{font-size:1.45rem}
+  .topnav{display:none}
+  .hero{padding:32px 0 28px}
+  .hero-inner{grid-template-columns:1fr;gap:20px}
+  .hero-art{order:-1;text-align:left}
+  .hero-logo{max-width:180px}
+  .hero-caption{display:none}
+  .lore-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
-  .cards{grid-template-columns:1fr}
+  .cards,.cards.regulars,.cards.classes,.quest-cards{grid-template-columns:1fr}
+  /* Quest table becomes cards on mobile */
+  .table-wrap{border:none;background:transparent;box-shadow:none;overflow:visible}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  table tr{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:12px 16px;margin-bottom:12px;box-shadow:var(--shadow)}
+  table td{border:none;padding:3px 0}
+  table td:first-child{font-weight:700;color:var(--gold)}
+  table td[data-label]::before{content:attr(data-label);display:block;
+    font-size:0.72rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:0.05em;color:var(--gold)}
+}
+
+/* Wow pass: atmosphere, motion, judge strip, journey, explorer, recipes */
+.hero{position:relative;overflow:hidden}
+.embers{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.embers span{position:absolute;bottom:-12px;width:7px;height:7px;border-radius:50%;
+  background:var(--gold-soft);opacity:.7;animation:emberFloat 7s linear infinite}
+.embers span:nth-child(1){left:8%;animation-delay:0s}
+.embers span:nth-child(2){left:18%;animation-delay:1.2s;width:5px;height:5px}
+.embers span:nth-child(3){left:32%;animation-delay:2.4s}
+.embers span:nth-child(4){left:47%;animation-delay:.6s;width:5px;height:5px}
+.embers span:nth-child(5){left:61%;animation-delay:3.1s}
+.embers span:nth-child(6){left:74%;animation-delay:1.8s;width:9px;height:9px}
+.embers span:nth-child(7){left:86%;animation-delay:4.2s;width:5px;height:5px}
+.embers span:nth-child(8){left:94%;animation-delay:2.8s}
+@keyframes emberFloat{
+  0%{transform:translateY(0);opacity:0}
+  15%{opacity:.8}
+  100%{transform:translateY(-420px);opacity:0}
+}
+.hero-logo{animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.dot.live{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,125,50,.45)}50%{box-shadow:0 0 0 6px rgba(46,125,50,0)}}
+.quest-card-featured{animation:glow 3.5s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 2px 10px rgba(46,33,19,.07)}50%{box-shadow:0 4px 22px rgba(184,134,11,.35)}}
+.stat .num{animation:fadeUp .6s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(46,33,19,.18)}
+.quest-card,.card{transition:transform .15s ease,box-shadow .15s ease}
+.quest-card:hover,.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,33,19,.12)}
+
+/* Judge in 60 seconds */
+.judge-strip{margin-top:36px}
+.judge-steps{list-style:none;padding:0;margin:16px 0 0;display:grid;
+  grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:judge}
+.judge-steps li{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+  padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.judge-steps li b{font-family:Georgia,serif;font-size:1.1rem}
+.judge-steps li span{color:var(--muted);font-size:0.93rem}
+.judge-time{display:inline-block;align-self:flex-start;background:var(--gold-bg);
+  color:#7a5c00;border-radius:999px;padding:2px 10px;font-size:0.82rem;font-weight:700}
+.judge-steps code{font-size:0.8em}
+
+/* Journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.journey-step{position:relative;background:var(--panel);border:1px solid var(--line);
+  border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.journey-step::after{content:"›";position:absolute;right:-11px;top:50%;transform:translateY(-50%);
+  font-size:1.6rem;color:var(--gold);z-index:1}
+.journey-step:last-child::after{content:""}
+.journey-step-final{border:2px solid var(--gold);background:var(--gold-bg)}
+.journey-level{display:inline-block;font-size:0.8rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.05em;color:#7a5c00;background:var(--gold-bg);border-radius:999px;
+  padding:3px 10px;margin:0 0 8px}
+.journey-step h3{font-size:1.1rem}
+.journey-step p{margin:0 0 8px;color:var(--muted)}
+.journey-xp{font-weight:700;color:var(--ink)}
+
+/* Quest explorer */
+.quest-run{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.quest-run summary{cursor:pointer;font-weight:700;color:#8a6508;list-style:none}
+.quest-run summary::-webkit-details-marker{display:none}
+.quest-run summary::before{content:"+ ";font-weight:700}
+.quest-run[open ] summary::before{content:"▾ "}
+.quest-run p{margin:8px 0 0;font-size:0.93rem;color:var(--muted)}
+
+/* Brewing recipes */
+.recipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.ing{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+  padding:3px 10px;font-size:0.88rem;font-weight:600}
+.plus{font-weight:700;color:var(--gold)}
+.arrow{font-weight:700;color:var(--gold)}
+.potion{background:var(--gold-bg);border:1px solid var(--gold-soft);border-radius:999px;
+  padding:3px 10px;font-size:0.88rem;font-weight:700;color:#7a5c00}
+
+/* Overflow safety: long codes and links must wrap, never widen the page */
+code{overflow-wrap:anywhere;word-break:break-word}
+.links code,.steps code{overflow-wrap:anywhere}
+img{max-width:100%}
+
+@media (max-width:900px){
+  .judge-steps{grid-template-columns:repeat(2,1fr)}
+  .journey{grid-template-columns:repeat(2,1fr)}
+  .journey-step::after{content:""}
+}
+@media (max-width:760px){
+  .brand-sub{display:none}
+  .judge-steps{grid-template-columns:1fr}
+  .journey{grid-template-columns:1fr}
+  .embers span:nth-child(n+5){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .embers,.hero-logo,.dot.live,.quest-card-featured,.stat .num{animation:none}
+  .btn,.quest-card,.card{transition:none}
+}
+
+/* Loading skeletons and live fallback polish, page never looks empty */
+[hidden]{display:none!important}
+html,body{overflow-x:clip}
+section[id]{scroll-margin-top:76px}
+button{cursor:pointer;font:inherit}
+button:disabled{cursor:wait;opacity:.65}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.live-pill{max-width:100%;flex-wrap:wrap}
+.dot.warn{background:#c07f00}
+
+/* Shimmer skeleton, same shape as the real content, so nothing shifts */
+.skel-line{display:block;height:14px;border-radius:7px;margin:4px 0;
+  background:linear-gradient(90deg,#e9dfc6 25%,#f8f1de 50%,#e9dfc6 75%);
+  background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.skel-line.short{width:85%}
+.num.skeleton-num{display:block;height:2.1rem;border-radius:8px;
+  background:linear-gradient(90deg,#e9dfc6 25%,#f8f1de 50%,#e9dfc6 75%);
+  background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.skeleton-row td{vertical-align:middle}
+.board li.skeleton-item,.tales li.skeleton-item{list-style:none}
+.board li.skeleton-item{padding:20px 16px}
+.tales li.skeleton-item{padding:20px 16px}
+
+/* Layout stability while data loads, heights match the loaded content */
+.stat{min-height:118px;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:761px){.table-wrap{min-height:392px}}
+.board{min-height:172px}
+.tales{min-height:172px}
+
+/* Board status bar and retry */
+.board-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.board-status{margin:0;font-size:0.95rem;color:var(--muted)}
+.board-status.is-last-known,.is-last-known{
+  background:var(--gold-bg);border:1px solid var(--gold-soft);color:#7a5c00;
+  border-radius:999px;padding:6px 14px;font-weight:700}
+p.is-last-known{display:inline-block}
+.retry-btn{flex:none}
+.fallback-note{background:var(--gold-bg)!important;border:1px dashed var(--gold-soft)!important;
+  color:#7a5c00!important;font-weight:700;font-size:0.92rem}
+
+/* Gentle fade when live or fallback content lands */
+#quests tbody tr:not(.skeleton-row),
+.board li:not(.skeleton-item),
+.tales li:not(.skeleton-item),
+.stat .num:not(.skeleton-num){animation:contentIn .35s ease both}
+@keyframes contentIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Smooth, calm transitions on interactive cards */
+.stat,.board li,.tales li,.steps li,.journey-step,.lore-item,.judge-steps li{
+  transition:transform .15s ease,box-shadow .15s ease,border-color .2s ease,background-color .2s ease}
+.stat:hover,.board li:hover,.tales li:hover{transform:translateY(-2px)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .skel-line,.num.skeleton-num{animation:none}
+  #quests tbody tr:not(.skeleton-row),
+  .board li:not(.skeleton-item),
+  .tales li:not(.skeleton-item),
+  .stat .num:not(.skeleton-num){animation:none}
+  .stat,.board li,.tales li,.steps li,.journey-step,.lore-item,.judge-steps li{transition:none}
+  .stat:hover,.board li:hover,.tales li:hover{transform:none}
 }

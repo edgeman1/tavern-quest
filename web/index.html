@@ -3,92 +3,250 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tavern Quest, a gnome tavern adventure on Gno.land</title>
-<meta name="description" content="Mint an adventurer, take quests, brew potions and climb the leaderboard, all on-chain in a Gno realm on the Gno.land testnet. Built for the Gnome Tavern Hackathon.">
+<title>Tavern Quest, the Gilded Tankard in Emberwick</title>
+<meta name="description" content="Pull up a stool at the Gilded Tankard in Emberwick. Mint an adventurer, take quests from Bram Copperkettle, brew potions and climb the leaderboard, all on-chain in a Gno realm on the Gno.land testnet.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">🍺 Gnome Tavern Hackathon · Gno.land · Onyx testnet</p>
-    <h1>Tavern Quest</h1>
-    <p class="tagline">Mint an adventurer. Take a quest. Brew a potion.
-      Every deed is a real transaction on a Gno realm.</p>
-    <p class="cta-row">
-      <a class="btn primary" id="play-link" href="#" target="_blank" rel="noopener">Play on gnoweb, no install</a>
-      <a class="btn" href="#how">How to play</a>
-      <a class="btn" href="https://dorahacks.io/hackathon/gnome-tavern" target="_blank" rel="noopener">Hackathon page</a>
-    </p>
-    <p class="live"><span id="live-dot" class="dot idle" aria-hidden="true"></span>
-      <span id="live-text">Connecting to the Onyx testnet…</span></p>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="logo.png" alt="Tavern Quest logo, a gnome hat on a tavern mug" width="44" height="44">
+      <span class="brand-text"><span class="brand-name">Tavern Quest</span><span class="brand-sub">The Gilded Tankard, Emberwick</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#quest-board">Quest board</a>
+      <a href="#regulars">Regulars</a>
+      <a href="#brewing">Brewing</a>
+      <a href="#how">How to play</a>
+    </nav>
+    <a class="btn primary btn-small" id="play-link-top" href="https://onyx.testnets.gno.land/r/g1w63l5xtjlr7tlg23xue3jry0l3w5g35ssny5s8/tavernquest" target="_blank" rel="noopener">Play now</a>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="stats" aria-label="Tavern scoreboard">
-    <div class="stat"><span class="num" id="stat-adventurers">–</span><span class="lbl">Adventurers</span></div>
-    <div class="stat"><span class="num" id="stat-quests">–</span><span class="lbl">Quests completed</span></div>
-    <div class="stat"><span class="num" id="stat-tipped">–</span><span class="lbl">Gold tipped</span></div>
-    <div class="stat"><span class="num" id="stat-brewed">–</span><span class="lbl">Potions brewed</span></div>
-  </section>
-
-  <section>
-    <h2>📜 Quest board</h2>
-    <p class="muted">Live from the realm, same board the chain sees.</p>
-    <div class="table-wrap"><table id="quests">
-      <thead><tr><th>#</th><th>Quest</th><th>Level</th><th>Gold</th><th>XP</th><th>HP</th><th>Find</th></tr></thead>
-      <tbody><tr><td colspan="7" class="muted">Loading the board…</td></tr></tbody>
-    </table></div>
-  </section>
-
-  <section>
-    <h2>🏆 Leaderboard</h2>
-    <ol id="leaderboard" class="board"><li class="muted">Loading the legends…</li></ol>
-  </section>
-
-  <section>
-    <h2>⚗️ Brewing, recipes</h2>
-    <div class="cards">
-      <div class="card"><h3>🥃 Ember Mead</h3><p>Ember Pepper + Honey</p><p>Your next quest pays <b>double gold</b>.</p></div>
-      <div class="card"><h3>🧪 Healing Draught</h3><p>Moonpetal + Frogspawn</p><p>Restores <b>50 HP</b>.</p></div>
-      <div class="card"><h3>🪨 Stoneskin Stout</h3><p>Dragon Scale + Bat Wing</p><p>Your next quest costs <b>half HP</b>.</p></div>
+<main id="top">
+<section class="hero">
+  <div class="embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Gnome Tavern Hackathon, Gno.land, Onyx testnet</p>
+      <h1>Pull up a stool at the Gilded Tankard.</h1>
+      <p class="tagline">Keeper Bram Copperkettle has six jobs pinned to the board, a cellar full of rats, and one very large unpaid dragon tab. Mint an adventurer, take a quest, and earn your place among the legends of Emberwick. Every deed is a real transaction on a Gno realm.</p>
+      <p class="cta-row">
+        <a class="btn primary" id="play-link" href="#" target="_blank" rel="noopener">Play on gnoweb, no install</a>
+        <a class="btn" href="#how">How to play</a>
+      </p>
+      <p class="live-pill"><span id="live-dot" class="dot idle" aria-hidden="true"></span>
+        <span id="live-text" aria-live="polite">Connecting to the Onyx testnet…</span></p>
     </div>
-    <p class="muted">Brewing costs 10 gold. Ingredients are found by finishing quests.</p>
-  </section>
+    <div class="hero-art">
+      <img class="hero-logo" src="logo.png" alt="Tavern Quest logo, a gnome hat on a tavern mug with gold coins" width="320" height="320">
+      <p class="hero-caption">The Gilded Tankard, Emberwick. Est. by Bram Copperkettle, keeper, brewer, and chief rat negotiator.</p>
+    </div>
+  </div>
+</section>
 
-  <section>
-    <h2>📖 Tavern tales</h2>
-    <ul id="tales" class="tales"><li class="muted">Loading the tales…</li></ul>
-  </section>
+<section class="wrap judge-strip" aria-label="Judge in 60 seconds">
+  <h2>Judge it in 60 seconds</h2>
+  <p class="muted">The whole game loop, in one glance. Every step below is a real on-chain call.</p>
+  <ol class="judge-steps">
+    <li><span class="judge-time">0:00</span><b>Mint</b><span>Mint an adventurer, pick Brewmaster, Ranger, Bard, or Rogue.</span><code>MintAdventurer("Mira", "Ranger")</code></li>
+    <li><span class="judge-time">0:10</span><b>Quest</b><span>Take Rat Cellar Cleanup, finish it, earn 25 gold and 30 XP.</span><code>AcceptQuest(1), CompleteQuest()</code></li>
+    <li><span class="judge-time">0:25</span><b>Brew</b><span>Combine the Ember Pepper you found with Honey.</span><code>BrewPotion("Ember Pepper", "Honey")</code></li>
+    <li><span class="judge-time">0:40</span><b>Tip</b><span>Send gold to a fellow adventurer. Generosity is remembered.</span><code>TipAdventurer("g1…", 10)</code></li>
+    <li><span class="judge-time">0:50</span><b>Climb</b><span>Level up every 100 XP, unlock harder quests, chase the Dragon's Tab.</span><code>Level 1 to Level 4</code></li>
+  </ol>
+</section>
 
-  <section id="how">
-    <h2>How to play</h2>
-    <ol class="steps">
-      <li><b>Get a wallet.</b> Install <a href="https://adena.app" target="_blank" rel="noopener">Adena</a>, switch it to the Onyx testnet, and fund it at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</li>
-      <li><b>Open the realm on gnoweb</b> and use the <b>Actions</b> tab, or use <code>gnokey</code> (commands in the README).</li>
-      <li><b>Mint an adventurer:</b> <code>MintAdventurer("Mira", "Ranger")</code>. Classes: Brewmaster, Ranger, Bard, Rogue, each starts with a different bonus.</li>
-      <li><b>Take a quest:</b> <code>AcceptQuest(1)</code>, then <code>CompleteQuest()</code> to collect gold, XP and an ingredient.</li>
-      <li><b>Brew, rest, tip:</b> <code>BrewPotion("Ember Pepper", "Honey")</code>, <code>DrinkPotion("Ember Mead")</code>, <code>Rest()</code>, <code>TipAdventurer("g1…", 10)</code>.</li>
-      <li><b>Climb the board.</b> Level up (every 100 XP) to unlock harder quests, up to <i>The Dragon's Tab</i> at level 4.</li>
-    </ol>
-  </section>
+<section class="lore" aria-label="About the tavern">
+  <div class="wrap lore-grid">
+    <div class="lore-item"><h2>One tavern, one board</h2><p>Every quest, every potion, and every tip lives on chain in a single Gno realm. No mock data, no demo mode.</p></div>
+    <div class="lore-item"><h2>The dragon still owes us</h2><p>A dragon drank the tavern dry and left without paying. Quest six is the tab. Bring gold, or bring a good story.</p></div>
+    <div class="lore-item"><h2>Regulars keep the fire lit</h2><p>Marla sells spice, Pip lost his lute, and Tilda knows the woods at dawn. Talk to them, then take their jobs.</p></div>
+  </div>
+</section>
 
-  <section>
-    <h2>🔍 Verify it yourself</h2>
-    <ul class="links">
-      <li>Realm on gnoweb: <a id="gnoweb-link" href="#" target="_blank" rel="noopener">open the realm</a></li>
-      <li>Realm path: <code id="realm-path">gno.land/r/…/tavernquest</code></li>
-      <li>Source &amp; README: <a href="https://github.com/edgeman1/tavern-quest" target="_blank" rel="noopener">github.com/edgeman1/tavern-quest</a> (repo to be created, see README)</li>
-      <li>Chain: Onyx testnet (<code>onyx-1</code>) · RPC <code>https://rpc.onyx.testnets.gno.land:443</code></li>
-    </ul>
-    <p class="muted">The numbers on this page are fetched live from the testnet with
-      <code>vm/qeval</code>. If the testnet is unreachable, the page says so,
-      it never pretends sample data is live.</p>
-  </section>
+<section class="wrap stats-section" aria-label="Tavern scoreboard" aria-busy="true" id="stats-section">
+  <div class="stats">
+    <div class="stat"><span class="num skeleton-num" id="stat-adventurers"></span><span class="lbl">Adventurers at the bar</span></div>
+    <div class="stat"><span class="num skeleton-num" id="stat-quests"></span><span class="lbl">Quests completed</span></div>
+    <div class="stat"><span class="num skeleton-num" id="stat-tipped"></span><span class="lbl">Gold tipped</span></div>
+    <div class="stat"><span class="num skeleton-num" id="stat-brewed"></span><span class="lbl">Potions brewed</span></div>
+  </div>
+  <p class="muted small" id="stats-status" role="status">Loading live numbers from the realm.</p>
+</section>
+
+<section class="wrap" id="quest-board">
+  <h2>Quest board</h2>
+  <p class="muted">Live from the realm, the same board the chain sees. Pick one job at a time, finish it, collect gold, XP, and an ingredient.</p>
+  <div class="board-bar">
+    <p class="board-status" id="board-status" role="status">Loading the live board from the realm.</p>
+    <button type="button" class="btn btn-small retry-btn" id="retry-live" hidden>Retry live fetch</button>
+  </div>
+  <div class="table-wrap"><table id="quests" aria-busy="true">
+    <thead><tr><th>#</th><th>Quest</th><th>Level</th><th>Gold</th><th>XP</th><th>HP</th><th>Find</th></tr></thead>
+    <tbody>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:70%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:60%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:55%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:65%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:75%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+      <tr class="skeleton-row" aria-hidden="true"><td><span class="skel-line" style="width:18px"></span></td><td><span class="skel-line" style="width:50%"></span><span class="skel-line short"></span></td><td><span class="skel-line" style="width:22px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:30px"></span></td><td><span class="skel-line" style="width:26px"></span></td><td><span class="skel-line" style="width:70px"></span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="subhead">The stories behind the board</h3>
+  <div class="quest-cards">
+    <article class="quest-card">
+      <p class="quest-meta"><span class="quest-num">Quest 1</span><span class="level-badge">Level 1</span></p>
+      <h4>Rat Cellar Cleanup</h4>
+      <p class="quest-hook">The cellar rats have unionised, and Bram wants his winter stores back.</p>
+      <p class="quest-place">Place: Bram's cellar, under the Gilded Tankard. Asked by: Bram Copperkettle.</p>
+      <p class="quest-reward"><b>25 gold</b> · <b>30 XP</b> · costs 10 HP · finds Ember Pepper</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(1)</code>, then <code>CompleteQuest()</code></p><p>Finds Ember Pepper. Pair it with Honey to brew Ember Mead, double gold on your next quest.</p></details>
+    </article>
+    <article class="quest-card">
+      <p class="quest-meta"><span class="quest-num">Quest 2</span><span class="level-badge">Level 1</span></p>
+      <h4>Mushroom Forage at Dawn</h4>
+      <p class="quest-hook">Gather glowcaps in the misty woods before the sun burns the dew away.</p>
+      <p class="quest-place">Place: the misty woods outside Emberwick. Tip from: Tilda Mossbrew, forager.</p>
+      <p class="quest-reward"><b>30 gold</b> · <b>35 XP</b> · costs 10 HP · finds Moonpetal</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(2)</code>, then <code>CompleteQuest()</code></p><p>Finds Moonpetal. Pair it with Frogspawn to brew a Healing Draught, plus 50 HP.</p></details>
+    </article>
+    <article class="quest-card">
+      <p class="quest-meta"><span class="quest-num">Quest 3</span><span class="level-badge">Level 2</span></p>
+      <h4>The Lost Lute</h4>
+      <p class="quest-hook">A bard left his enchanted lute in the haunted hollow. Bring it home.</p>
+      <p class="quest-place">Place: the haunted hollow. Asked by: Pip Fizzwick, bard.</p>
+      <p class="quest-reward"><b>45 gold</b> · <b>50 XP</b> · costs 15 HP · finds Honey</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(3)</code>, then <code>CompleteQuest()</code></p><p>Finds Honey. Pair it with Ember Pepper to brew Ember Mead, double gold on your next quest.</p></details>
+    </article>
+    <article class="quest-card">
+      <p class="quest-meta"><span class="quest-num">Quest 4</span><span class="level-badge">Level 2</span></p>
+      <h4>Brew the Perfect Ale</h4>
+      <p class="quest-hook">Bram challenges you to brew an ale worthy of the Gnome King's table.</p>
+      <p class="quest-place">Place: the brew room of the Gilded Tankard. Asked by: Bram Copperkettle.</p>
+      <p class="quest-reward"><b>50 gold</b> · <b>55 XP</b> · costs 15 HP · finds Frogspawn</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(4)</code>, then <code>CompleteQuest()</code></p><p>Finds Frogspawn. Pair it with Moonpetal to brew a Healing Draught, plus 50 HP.</p></details>
+    </article>
+    <article class="quest-card">
+      <p class="quest-meta"><span class="quest-num">Quest 5</span><span class="level-badge">Level 3</span></p>
+      <h4>Escort the Spice Merchant</h4>
+      <p class="quest-hook">Guard old Marla and her cinnamon cart through bandit woods to the next village.</p>
+      <p class="quest-place">Place: bandit woods, Emberwick to the next village. Asked by: Marla, spice merchant.</p>
+      <p class="quest-reward"><b>80 gold</b> · <b>80 XP</b> · costs 20 HP · finds Bat Wing</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(5)</code>, then <code>CompleteQuest()</code></p><p>Finds Bat Wing. Pair it with Dragon Scale to brew Stoneskin Stout, half HP on your next quest.</p></details>
+    </article>
+    <article class="quest-card quest-card-featured">
+      <p class="quest-meta"><span class="quest-num">Quest 6</span><span class="level-badge">Level 4</span></p>
+      <h4>The Dragon's Tab</h4>
+      <p class="quest-hook">A dragon drank the tavern dry and left without paying. Collect the tab. Good luck.</p>
+      <p class="quest-place">Place: the Gilded Tankard, and wherever the dragon went next. Asked by: Bram Copperkettle.</p>
+      <p class="quest-reward"><b>150 gold</b> · <b>120 XP</b> · costs 30 HP · finds Dragon Scale</p>
+    
+      <details class="quest-run"><summary>Run this quest</summary><p><code>AcceptQuest(6)</code>, then <code>CompleteQuest()</code></p><p>Finds Dragon Scale. Pair it with Bat Wing to brew Stoneskin Stout, half HP on your next quest.</p></details>
+    </article>
+  </div>
+</section>
+
+<section class="wrap" id="journey">
+  <h2>Your journey, level 1 to level 4</h2>
+  <p class="muted">Level up every 100 XP. Each level raises your max HP by 10 and unlocks harder quests.</p>
+  <div class="journey">
+    <div class="journey-step"><p class="journey-level">Level 1</p><h3>First stool at the bar</h3><p>Start with 50 gold and 100 HP. Unlocks Rat Cellar Cleanup and Mushroom Forage at Dawn.</p><p class="journey-xp">0 XP</p></div>
+    <div class="journey-step"><p class="journey-level">Level 2</p><h3>The board opens up</h3><p>Max HP rises to 110. Unlocks The Lost Lute and Brew the Perfect Ale.</p><p class="journey-xp">100 XP</p></div>
+    <div class="journey-step"><p class="journey-level">Level 3</p><h3>Trusted with Marla's cart</h3><p>Max HP rises to 120. Unlocks Escort the Spice Merchant.</p><p class="journey-xp">200 XP</p></div>
+    <div class="journey-step journey-step-final"><p class="journey-level">Level 4</p><h3>The Dragon's Tab</h3><p>Max HP rises to 130. Unlocks the final quest, collect the dragon's tab.</p><p class="journey-xp">300 XP</p></div>
+  </div>
+  <p class="muted small">Level up also restores you to full health. That is why the climb is worth it.</p>
+</section>
+
+<section class="wrap" id="regulars">
+  <h2>Meet the regulars</h2>
+  <p class="muted">The folk around the bar at the Gilded Tankard. Their jobs are on the board, their stories are in the tales.</p>
+  <div class="cards regulars">
+    <div class="card"><p class="regular-role">Keeper</p><h3>Bram Copperkettle</h3><p>Runs the Gilded Tankard, brews the ale, and pins every quest to the board. He is still waiting on the dragon's tab.</p></div>
+    <div class="card"><p class="regular-role">Spice merchant</p><h3>Marla</h3><p>Sells cinnamon by the cartload and travels with a sharp tongue and a sharper knife. She needs an escort through bandit woods.</p></div>
+    <div class="card"><p class="regular-role">Bard</p><h3>Pip Fizzwick</h3><p>Sings for his supper and lost his enchanted lute in the haunted hollow. He will pay well to get it back.</p></div>
+    <div class="card"><p class="regular-role">Forager</p><h3>Tilda Mossbrew</h3><p>Knows the misty woods at dawn better than anyone in Emberwick. Follow her advice, and mind the glowcaps.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Choose your adventurer</h2>
+  <p class="muted">One adventurer per address. You start with 50 gold and 100 HP. Each class starts with a different bonus.</p>
+  <div class="cards classes">
+    <div class="card"><h3>Brewmaster</h3><p>Starts with a Healing Draught in your satchel. The bar is your home.</p></div>
+    <div class="card"><h3>Ranger</h3><p>Starts with 20 extra gold. The woods outside Emberwick are your home.</p></div>
+    <div class="card"><h3>Bard</h3><p>Starts with an Ember Mead. Your next quest pays double gold when you drink it.</p></div>
+    <div class="card"><h3>Rogue</h3><p>Starts with a Stoneskin Stout. Your next quest costs half HP when you drink it.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="muted">Top adventurers by XP, then quests done, then gold. Live from the realm.</p>
+  <ol id="leaderboard" class="board" aria-busy="true">
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+  </ol>
+</section>
+
+<section class="wrap" id="brewing">
+  <h2>Brewing, recipes</h2>
+  <p class="muted">Brew behind the bar at the Gilded Tankard. Brewing costs 10 gold. Ingredients are found by finishing quests.</p>
+  <div class="cards">
+    <div class="card"><p class="potion-tag">Double gold</p><h3>Ember Mead</h3><p class="recipe"><span class="ing">Ember Pepper</span><span class="plus">+</span><span class="ing">Honey</span><span class="arrow">→</span><span class="potion">Ember Mead</span></p><p>Your next quest pays <b>double gold</b>.</p></div>
+    <div class="card"><p class="potion-tag">Heal 50 HP</p><h3>Healing Draught</h3><p class="recipe"><span class="ing">Moonpetal</span><span class="plus">+</span><span class="ing">Frogspawn</span><span class="arrow">→</span><span class="potion">Healing Draught</span></p><p>Restores <b>50 HP</b>.</p></div>
+    <div class="card"><p class="potion-tag">Half HP cost</p><h3>Stoneskin Stout</h3><p class="recipe"><span class="ing">Dragon Scale</span><span class="plus">+</span><span class="ing">Bat Wing</span><span class="arrow">→</span><span class="potion">Stoneskin Stout</span></p><p>Your next quest costs <b>half HP</b>.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Tavern tales</h2>
+  <p class="muted">The latest deeds, straight from the chain. Newest first.</p>
+  <ul id="tales" class="tales" aria-busy="true">
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+    <li class="skeleton-item" aria-hidden="true"><span class="skel-line"></span></li>
+  </ul>
+</section>
+
+<section class="wrap" id="how">
+  <h2>How to play</h2>
+  <ol class="steps">
+    <li><b>Get a wallet.</b> Install <a href="https://adena.app" target="_blank" rel="noopener">Adena</a>, switch it to the Onyx testnet, and fund it at <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a>.</li>
+    <li><b>Open the realm on gnoweb</b> and use the <b>Actions</b> tab, or use <code>gnokey</code> (commands in the README).</li>
+    <li><b>Mint an adventurer:</b> <code>MintAdventurer("Mira", "Ranger")</code>. Classes: Brewmaster, Ranger, Bard, Rogue, each starts with a different bonus.</li>
+    <li><b>Take a quest:</b> <code>AcceptQuest(1)</code>, then <code>CompleteQuest()</code> to collect gold, XP and an ingredient.</li>
+    <li><b>Brew, rest, tip:</b> <code>BrewPotion("Ember Pepper", "Honey")</code>, <code>DrinkPotion("Ember Mead")</code>, <code>Rest()</code>, <code>TipAdventurer("g1…", 10)</code>. Rest costs 5 gold and restores 30 HP.</li>
+    <li><b>Climb the board.</b> Level up (every 100 XP) to unlock harder quests, up to <i>The Dragon's Tab</i> at level 4.</li>
+  </ol>
+</section>
+
+<section class="wrap">
+  <h2>Verify it yourself</h2>
+  <ul class="links">
+    <li>Realm on gnoweb: <a id="gnoweb-link" href="#" target="_blank" rel="noopener">open the realm</a></li>
+    <li>Realm path: <code id="realm-path">gno.land/r/…/tavernquest</code></li>
+    <li>Source and README: <a href="https://github.com/edgeman1/tavern-quest" target="_blank" rel="noopener">github.com/edgeman1/tavern-quest</a></li>
+    <li>Chain: Onyx testnet (<code>onyx-1</code>), RPC <code>https://rpc.onyx.testnets.gno.land:443</code></li>
+  </ul>
+  <p class="muted">The numbers on this page are fetched live from the testnet with
+    <code>vm/qeval</code>. If the testnet is unreachable or slow, the page
+    shows the last known board instead, clearly labelled as last known,
+    and offers a retry. It never presents old numbers as live.</p>
+</section>
 </main>
 
 <footer><div class="wrap">
-  <p>Tavern Quest, built from scratch for the Gnome Tavern Hackathon. Testnet only; no real funds. MIT licensed.</p>
+  <p>Tavern Quest, built from scratch for the Gnome Tavern Hackathon at the Gilded Tankard, Emberwick. Testnet only, no real funds. MIT licensed.</p>
 </div></footer>
 
 <script src="app.js"></script>
